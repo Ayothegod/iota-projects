@@ -13,6 +13,9 @@ export function OwnedObjects() {
     },
   );
 
+  console.log(data);
+  
+
   if (!account) {
     return;
   }

@@ -2,10 +2,6 @@ module scholarflow_core::grant;
 
 use iota::event;
 
-// use iota::object::{Self, UID, ID};
-// use iota::transfer;
-// use iota::tx_context::{Self, TxContext};
-
 public struct AdminCap has key {
     id: UID,
 }
@@ -53,5 +49,3 @@ public entry fun mint_return_id(
     transfer::transfer(grant, student);
     gid
 }
-
-// NOTE: compose with a PTB

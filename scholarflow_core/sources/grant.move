@@ -1,6 +1,7 @@
 module scholarflow_core::grant;
 
 use iota::event;
+
 // use iota::object::{Self, UID, ID};
 // use iota::transfer;
 // use iota::tx_context::{Self, TxContext};
@@ -39,8 +40,18 @@ public entry fun mint(student: address, amount: u64, _cap: &AdminCap, ctx: &mut 
     transfer::transfer(grant, student);
 }
 
-// NOTE: send student: address get grant_id
-// Share an on-chain Registry object that anyone can read
-// Add a write-gated index_grant entry for admins to insert student → grant
-// Emit GrantIndexed when the index changes
-// Chain actions (mint → index) in a single PTB
+/// Mint a grant and return its ID so callers (e.g., a PTB) can chain actions.
+public entry fun mint_return_id(
+    student: address,
+    amount: u64,
+    _cap: &AdminCap,
+    ctx: &mut TxContext,
+): ID {
+    let grant = Grant { id: object::new(ctx), student, amount };
+    let gid: ID = object::id(&grant);
+    event::emit(GrantMinted { student, amount, grant_id: gid });
+    transfer::transfer(grant, student);
+    gid
+}
+
+// NOTE: compose with a PTB
